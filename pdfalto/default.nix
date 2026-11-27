@@ -9,7 +9,7 @@
 }:
 stdenv.mkDerivation {
   pname = "pdfalto";
-  version = "0.6.0";
+  version = "0.6.3";
 
   nativeBuildInputs = [
     cmake
@@ -27,7 +27,8 @@ stdenv.mkDerivation {
   src = builtins.fetchGit {
     url = "https://www.github.com/kermitt2/pdfalto.git";
     ref = "master";
-    rev = "8f7a2133da8d82e0c9c400b733512f97ea83fe52";
+    rev = "345ae8eaf27d44f76ec25c705d36dca90af190e3";
+    shallow = true;
     submodules = true;
   };
 

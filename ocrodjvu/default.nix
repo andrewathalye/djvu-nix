@@ -5,15 +5,19 @@
 , djvulibre
 , makeWrapper
 }:
-python3Packages.buildPythonApplication rec {
+with python3Packages;
+buildPythonApplication rec {
   pname = "ocrodjvu";
   version = "0.14";
 
+  pyproject = true;
+  build-system = [ setuptools ];
+
   propagatedBuildInputs = [
-    python3Packages.lxml
-    python3Packages.python-djvulibre
-    python3Packages.pyicu
-    python3Packages.html5lib
+    lxml
+    python-djvulibre
+    pyicu
+    html5lib
   ];
 
   src = builtins.fetchGit { url = "https://github.com/FriedrichFroebel/ocrodjvu.git"; ref = "refs/tags/0.14"; rev = "925756865683782ac82efa2686262a295a7eed44"; };

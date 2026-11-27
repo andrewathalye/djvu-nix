@@ -69,7 +69,10 @@ stdenv.mkDerivation rec {
    rm Makefile.tmp1
   '';
 
-  enableParallelBuilding = true;
+  buildPhase = ''
+    NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -std=gnu11 -Wno-implicit-function-declaration -Wno-int-conversion"
+    make -j$NIX_BUILD_CORES
+  '';
 
   installPhase = ''
       mkdir -p 2>/dev/null "$out"
